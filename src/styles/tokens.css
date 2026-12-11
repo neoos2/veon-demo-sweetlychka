@@ -1,0 +1,41 @@
+/* Hallmark · shape: day-timeline · genre: playful · theme: custom · job: visit · idea: "Один світлий день: сторінка проживає день дитини від ранку до вечора, сонце з логотипа рухається денною шкалою, колір сторінки темнішає до вечора" · vibe: "тепле сонце, рукописний маркер, вечірня тиша"
+ * paper: #FFF8EC · accent: #B23F14 · display: Shantell Sans · body: Onest · hero: суцільний сонячний жовтий, великий H1, рядок фактів, одна кнопка телефону, фото дітей в арці зі сходом сонця · nav: sticky header with day scale (sun moves 8:30 to 19:00) · footer: plum evening with phone, contacts and inactive future pages · imagery: client photos · signature: сонце рухається денною шкалою, а сторінка темніє до вечора
+ * axes: light/loud/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: photos (client archive is low-res and sparse), kept to four frames with a typographic composition where no photo exists */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): fill it from design/concept.md; waivers go right below it. */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+@font-face { font-family: "Shantell Sans"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("/fonts/shantell-sans-cyrillic-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Shantell Sans"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("/fonts/shantell-sans-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/onest-cyrillic-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/onest-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  --color-bg: #FFF8EC;
+  --color-text: #2A160C;
+  --color-text-2: #6B4A38;
+  --color-sun: #F5B82E;
+  --color-brand: #DE5B2A;
+  --color-accent: #B23F14;
+  --color-on-accent: #FFFFFF;
+  --color-evening: #2B2140;
+  --color-on-evening: #FFE1A8;
+  --color-line: #E9D9C2;
+  --color-focus: #2A160C;
+  --font-display: "Shantell Sans", "Comic Sans MS", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 10px;
+  --radius-photo: 4px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --space: 20px;
+  --container: 1200px;
+  --header-h: 88px;
+  --fs-h1: clamp(2.5rem, 4.9vw, 4.5rem);
+  --fs-h2: clamp(2rem, 3.6vw, 3.25rem);
+  --fs-h3: 1.5rem;
+  --fs-body: 1.125rem;
+  --fs-small: .9375rem;
+  --fs-phone: clamp(2rem, 5vw, 3.5rem);
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 48px; --s-6: 72px; --s-7: 112px;
+}
+@media (min-width: 768px) { :root { --space: 40px; --header-h: 100px; } }
+@media (min-width: 1280px) { :root { --space: 80px; } }

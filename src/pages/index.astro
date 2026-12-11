@@ -1,0 +1,208 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Cta from "../components/Cta.astro";
+import FutureLink from "../components/FutureLink.astro";
+import "../styles/home.css";
+
+const TEL = "tel:+380673708336";
+const note = "Розділ у розробці";
+
+const parts = [
+  { part: "Ранок", time: "8:30", h: "Двері відчиняються о 8:30", p: "Садок працює з 8:30 до 19:00. Індивідуальні потреби малюка в харчуванні враховуємо з першого ранку." },
+  { part: "Заняття", h: "«Крок за кроком», англійська з носієм і музика", p: "Працюємо за світовою програмою «Крок за кроком» і доповнюємо її іншими методиками. Англійська — Native speaking English, музика — Kinder Music та окремі музичні заняття. Поруч працюють психолог і логопед." },
+  { part: "Прогулянка", h: "Дві окремі закриті території", p: "Для прогулянок у СвітЛички є дві окремі закриті території.", photo: true },
+  { part: "Обід і сон", h: "Харчування чотири рази на день", p: "Власна кухня й чотириразове харчування." },
+  { part: "Після сну", h: "Танці, гімнастика, драматургія", p: "Танці, розвиваюча гімнастика й драматургія — щодня щось нове й цікаве для дітей." },
+  { part: "Вечір", time: "19:00", h: "Щаслива родина — щаслива дитина", p: "Створюємо емоційно приємне середовище і для дітей, і для батьків." },
+];
+
+const reviews = [
+  { t: "Світличка-це місце, де у дітей розвивають найголовніше, добро, людяність і душу... Успіхів і розвитку, тобі Світличко, щоб ти переросла у велику Світлицю, а ми разом з тобою", n: "Вікторія Хамандрик" },
+  { t: "Гарна велика територія, чистота, порядність вихователів, максимальне творче завантаження для наших діток. Заклад Європейського рівня! Я спокійна за своє малятко!", n: "Ірина Вей" },
+  { t: "СвітЛичка — місце щасливих личок і дитячих душ :) Дякуємо за любов до наших дітей! Якщо хтось шукає нестандартний садок з сімейною атмосферою і цікавими заняттями, то вам точно сюди", n: "Ольга Сивак" },
+];
+---
+<Base lang="uk" title="Християнський дитячий садок у Львові — СвітЛичка, 2–6 років" description="Приватний християнський садок на вул. Стефанії Шабатури, 17: діти 2–6 років, 8:30–19:00, англійська з носієм, укриття, три безкоштовні дні адаптації.">
+  <link slot="head" rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="preload" href="/fonts/shantell-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="icon" type="image/png" href="/favicon.png" />
+  <Header slot="header" />
+
+  <Section id="hero" rec="R-101,G-R002,MA-R001" class="hero" label="Знайомство із садком">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 data-rec="R-115">Християнський дитячий садок у Львові, де <span class="u">любов — супер сила</span></h1>
+        <p class="hero__facts"><span>2–6 років</span><span>вул. Стефанії Шабатури, 17</span><span>8:30–19:00</span></p>
+        <div class="hero__act">
+          <Cta href={TEL}><span class="only-d">Записатися на екскурсію — 067 370 83 36</span><span class="only-m">Подзвонити: 067 370 83 36</span></Cta>
+          <a class="ulink" href="#day">Як минає день <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero__art">
+        <span class="hero__sun" aria-hidden="true"></span>
+        <picture class="hero__pic" data-rec="R-108,G-R003,MA-R002,S-R008">
+          <source media="(min-width: 900px)" srcset="/img/hero-480.webp" width="480" height="600" />
+          <img src="/img/hero-wide-900.webp" srcset="/img/hero-wide-480.webp 480w, /img/hero-wide-900.webp 900w" sizes="(min-width: 900px) 480px, 100vw" width="900" height="600" alt="Діти СвітЛички махають рукою вгору в камеру під час прогулянки" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="adaptation" rec="R-103,G-R004,MA-R003" class="adapt" label="Адаптація">
+    <div class="container adapt__grid">
+      <div class="adapt__head">
+        <h2>Три безкоштовні дні, щоб дитина звикла</h2>
+        <p>Спершу — екскурсія, потім три безкоштовні дні для легкої адаптації. Із консультаціями психолога, щоб перші дні минули м’яко і для малюка, і для батьків.</p>
+      </div>
+      <ol class="adapt__days" aria-label="Три безкоштовні дні">
+        <li data-reveal style="--reveal-delay:0ms"><b>1</b><span>день</span></li>
+        <li data-reveal style="--reveal-delay:120ms"><b>2</b><span>день</span></li>
+        <li data-reveal style="--reveal-delay:240ms"><b>3</b><span>день</span></li>
+      </ol>
+      <div class="adapt__act">
+        <Cta href={TEL}>Записатися: 067 370 83 36</Cta>
+        <p class="note">Вартість — телефоном.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="day" rec="R-104" class="day" label="День у СвітЛичці">
+    <div class="container">
+      <header class="sec-head">
+        <h2>День у СвітЛичці</h2>
+        <p>Від ранкової зустрічі до вечора: з чого складається день дитини.</p>
+      </header>
+      <ol class="timeline">
+        {parts.map((x, i) => (
+          <li class:list={["part", x.photo && "part--photo"]} data-part={x.part}>
+            <div class="part__when">
+              <span class="part__name">{x.part}</span>
+              {x.time && <span class="part__time">{x.time}</span>}
+            </div>
+            <div class="part__body">
+              <div class="part__text" data-reveal>
+                <h3>{x.h}</h3>
+                <p>{x.p}</p>
+              </div>
+              {x.photo && (
+                <div class="part__photos">
+                  <div class="phw ph--a" data-reveal><img class="ph" src="/img/walk-900.webp" srcset="/img/walk-600.webp 600w, /img/walk-900.webp 900w" sizes="(min-width: 1024px) 560px, 90vw" width="900" height="600" loading="lazy" decoding="async" alt="Діти в різнокольорових дощовиках і з парасолями на прогулянці" /></div>
+                  <div class="phw ph--b" data-reveal><img class="ph" src="/img/street-900.webp" srcset="/img/street-600.webp 600w, /img/street-900.webp 900w" sizes="(min-width: 1024px) 360px, 60vw" width="900" height="600" loading="lazy" decoding="async" alt="Вихователі з групою дітей біля пішохідного переходу" /></div>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="more"><FutureLink note={note}>Програма повністю</FutureLink><FutureLink note={note}>Розпорядок дня</FutureLink></p>
+    </div>
+  </Section>
+
+  <Section id="safety" rec="R-105" class="safety" label="Безпека">
+    <div class="container">
+      <h2 class="eyebrow-h">Безпека</h2>
+      <ul class="safety__rows">
+        <li data-reveal>Укриття</li>
+        <li data-reveal>Відеоспостереження для батьків</li>
+        <li data-reveal>Дві окремі закриті території для прогулянок</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="groups" rec="R-106" class="groups" label="Групи за віком">
+    <div class="container">
+      <header class="sec-head">
+        <h2>Групи за віком: від 2 до 6 років</h2>
+        <p>Три групи ростуть разом із дітьми.</p>
+      </header>
+      <div class="ruler">
+        <div class="ruler__ticks" aria-hidden="true"><span>2 роки</span><span>3</span><span>4</span><span>5</span><span>6 років</span></div>
+        <div class="ruler__line" aria-hidden="true"></div>
+        <ul class="ruler__groups">
+          <li class="g g--1"><span class="g__bar" aria-hidden="true"></span><h3>Ангелята</h3><p>2–3 роки</p></li>
+          <li class="g g--2"><span class="g__bar" aria-hidden="true"></span><h3>Пташатка</h3><p>3–4 роки</p></li>
+          <li class="g g--3"><span class="g__bar" aria-hidden="true"></span><h3>Соняхи</h3><p>5–6 років</p></li>
+        </ul>
+      </div>
+      <div class="groups__act"><Cta href={TEL}>Обрати групу: 067 370 83 36</Cta></div>
+    </div>
+  </Section>
+
+  <Section id="parents" rec="R-107" class="parents" label="Для батьків">
+    <div class="container parents__grid">
+      <div class="parents__main">
+        <h2>Для батьків: психолог, зустрічі, податкова знижка</h2>
+        <dl class="big">
+          <div data-reveal><dt>до 18%</dt><dd>податкова знижка від оплати за навчання</dd></div>
+          <div data-reveal><dt>8 000 грн</dt><dd>на місяць — держвиплата «єЯсла» для дітей 1–3 років з 1 січня 2026 року; для дітей з інвалідністю — 12 000 грн</dd></div>
+        </dl>
+      </div>
+      <div class="parents__side">
+        <ul class="plain">
+          <li><b>Щомісяця</b> — консультації психолога для батьків.</li>
+          <li><b>Двічі на рік</b> — індивідуальні зустрічі з батьками.</li>
+        </ul>
+        <img class="ph" src="/img/family-1078.webp" srcset="/img/family-640.webp 640w, /img/family-1078.webp 1078w" sizes="(min-width: 1024px) 440px, 90vw" width="1078" height="719" loading="lazy" decoding="async" alt="Батьки й діти тримають руки докупи у спільній вправі" />
+        <p class="parents__act">Вартість — телефоном: <a class="ulink" href={TEL}>067 370 83 36</a></p>
+        <p class="more more--dark"><FutureLink note={note}>Вартість і документи</FutureLink></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="values" rec="R-120" class="values on-dark" label="Цінності">
+    <div class="container values__grid">
+      <h2>Бог і Україна</h2>
+      <figure class="quote">
+        <blockquote><p>СвітЛичка — це дещо більше, ніж центр догляду за дитиною, бо це справжня спільнота родин-однодумців, де батьки та наставники є партнерами у вихованні дитини та сповідують одні і ті ж цінності!</p></blockquote>
+        <figcaption>Наталія Смуток</figcaption>
+      </figure>
+      <p class="values__lead">Ліцензований заклад дошкільної освіти і християнський заклад: цінності добра й милосердя, спільні благодійні проекти, реколекції та мандрівки родин, любов до України.</p>
+    </div>
+  </Section>
+
+  <Section id="reviews" rec="R-119,MA-R004,S-R009" class="reviews on-dark" label="Відгуки батьків">
+    <div class="container">
+      <h2>Що кажуть батьки</h2>
+      <ul class="letters">
+        {reviews.map((r, i) => (
+          <li class={`letter letter--${i + 1}`} data-reveal style={`--reveal-delay:${i * 120}ms`}>
+            <blockquote><p>{r.t}</p></blockquote>
+            <p class="letter__n">{r.n}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="contacts on-dark" label="Контакти">
+    <div class="container">
+      <h2>Приходьте на екскурсію</h2>
+      <a class="phone-big" href={TEL}>+38 067 370 83 36</a>
+      <dl class="cgrid">
+        <div><dt>Адреса</dt><dd>м. Львів, вул. Стефанії Шабатури, 17</dd></div>
+        <div><dt>Графік</dt><dd>8:30–19:00</dd></div>
+        <div><dt>E-mail</dt><dd><a class="ulink" href="mailto:sweet.lychka@gmail.com">sweet.lychka@gmail.com</a></dd></div>
+        <div><dt>Соцмережі</dt><dd><a class="ulink" href="https://www.instagram.com/sweetlychka/" target="_blank" rel="noopener">Instagram</a><a class="ulink" href="https://www.facebook.com/SweetLychka/" target="_blank" rel="noopener">Facebook</a></dd></div>
+      </dl>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="foot on-dark">
+    <div class="container foot__grid">
+      <p class="foot__tag">Зростаємо разом</p>
+      <ul class="foot__links">
+        <li><FutureLink note={note}>Про нас</FutureLink></li>
+        <li><FutureLink note={note}>Програма повністю</FutureLink></li>
+        <li><FutureLink note={note}>Навчальний центр «Зростаємо разом»</FutureLink></li>
+        <li><FutureLink note={note}>Вартість і документи</FutureLink></li>
+        <li><FutureLink note={note}>Політика конфіденційності</FutureLink></li>
+      </ul>
+      <p class="foot__c">© ФОП Смуток Н. Ф.</p>
+    </div>
+  </footer>
+  <script>
+    import "../scripts/home.ts";
+  </script>
+</Base>
