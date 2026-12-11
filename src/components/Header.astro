@@ -1,5 +1,6 @@
 ---
 import Cta from "./Cta.astro";
+const B = import.meta.env.BASE_URL;
 const nav = [
   { id: "day", label: "День" },
   { id: "safety", label: "Безпека" },
@@ -12,7 +13,7 @@ const nav = [
 <header class="site-header" data-rec="R-102">
   <div class="site-header__row container">
     <a class="brand" href="#top" aria-label="СвітЛичка — на початок сторінки">
-      <img src="/img/logo-240.webp" width="240" height="198" alt="" class="brand__logo" />
+      <img src={B + "img/logo-240.webp"} width="240" height="198" alt="" class="brand__logo" />
       <span class="brand__name">СвітЛичка</span>
     </a>
     <nav class="nav-d" aria-label="Розділи сторінки">

@@ -5,6 +5,7 @@ import Header from "../components/Header.astro";
 import Cta from "../components/Cta.astro";
 import FutureLink from "../components/FutureLink.astro";
 import "../styles/home.css";
+const B = import.meta.env.BASE_URL;
 
 const TEL = "tel:+380673708336";
 const note = "Розділ у розробці";
@@ -25,9 +26,9 @@ const reviews = [
 ];
 ---
 <Base lang="uk" title="Християнський дитячий садок у Львові — СвітЛичка, 2–6 років" description="Приватний християнський садок на вул. Стефанії Шабатури, 17: діти 2–6 років, 8:30–19:00, англійська з носієм, укриття, три безкоштовні дні адаптації.">
-  <link slot="head" rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link slot="head" rel="preload" href="/fonts/shantell-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link slot="head" rel="icon" type="image/png" href="/favicon.png" />
+  <link slot="head" rel="preload" href={B + "fonts/onest-cyrillic-wght-normal.woff2"} as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="preload" href={B + "fonts/shantell-sans-cyrillic-wght-normal.woff2"} as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="icon" type="image/png" href={B + "favicon.png"} />
   <Header slot="header" />
 
   <Section id="hero" rec="R-101,G-R002,MA-R001" class="hero" label="Знайомство із садком">
@@ -43,8 +44,8 @@ const reviews = [
       <div class="hero__art">
         <span class="hero__sun" aria-hidden="true"></span>
         <picture class="hero__pic" data-rec="R-108,G-R003,MA-R002,S-R008">
-          <source media="(min-width: 900px)" srcset="/img/hero-480.webp" width="480" height="600" />
-          <img src="/img/hero-wide-900.webp" srcset="/img/hero-wide-480.webp 480w, /img/hero-wide-900.webp 900w" sizes="(min-width: 900px) 480px, 100vw" width="900" height="600" alt="Діти СвітЛички махають рукою вгору в камеру під час прогулянки" fetchpriority="high" decoding="async" />
+          <source media="(min-width: 900px)" srcset={B + "img/hero-480.webp"} width="480" height="600" />
+          <img src={B + "img/hero-wide-900.webp"} srcset={B + "img/hero-wide-480.webp 480w, " + B + "img/hero-wide-900.webp 900w"} sizes="(min-width: 900px) 480px, 100vw" width="900" height="600" alt="Діти СвітЛички махають рукою вгору в камеру під час прогулянки" fetchpriority="high" decoding="async" />
         </picture>
       </div>
     </div>
@@ -88,8 +89,8 @@ const reviews = [
               </div>
               {x.photo && (
                 <div class="part__photos">
-                  <div class="phw ph--a" data-reveal><img class="ph" src="/img/walk-900.webp" srcset="/img/walk-600.webp 600w, /img/walk-900.webp 900w" sizes="(min-width: 1024px) 560px, 90vw" width="900" height="600" loading="lazy" decoding="async" alt="Діти в різнокольорових дощовиках і з парасолями на прогулянці" /></div>
-                  <div class="phw ph--b" data-reveal><img class="ph" src="/img/street-900.webp" srcset="/img/street-600.webp 600w, /img/street-900.webp 900w" sizes="(min-width: 1024px) 360px, 60vw" width="900" height="600" loading="lazy" decoding="async" alt="Вихователі з групою дітей біля пішохідного переходу" /></div>
+                  <div class="phw ph--a" data-reveal><img class="ph" src={B + "img/walk-900.webp"} srcset={B + "img/walk-600.webp 600w, " + B + "img/walk-900.webp 900w"} sizes="(min-width: 1024px) 560px, 90vw" width="900" height="600" loading="lazy" decoding="async" alt="Діти в різнокольорових дощовиках і з парасолями на прогулянці" /></div>
+                  <div class="phw ph--b" data-reveal><img class="ph" src={B + "img/street-900.webp"} srcset={B + "img/street-600.webp 600w, " + B + "img/street-900.webp 900w"} sizes="(min-width: 1024px) 360px, 60vw" width="900" height="600" loading="lazy" decoding="async" alt="Вихователі з групою дітей біля пішохідного переходу" /></div>
                 </div>
               )}
             </div>
@@ -144,7 +145,7 @@ const reviews = [
           <li><b>Щомісяця</b> — консультації психолога для батьків.</li>
           <li><b>Двічі на рік</b> — індивідуальні зустрічі з батьками.</li>
         </ul>
-        <img class="ph" src="/img/family-1078.webp" srcset="/img/family-640.webp 640w, /img/family-1078.webp 1078w" sizes="(min-width: 1024px) 440px, 90vw" width="1078" height="719" loading="lazy" decoding="async" alt="Батьки й діти тримають руки докупи у спільній вправі" />
+        <img class="ph" src={B + "img/family-1078.webp"} srcset={B + "img/family-640.webp 640w, " + B + "img/family-1078.webp 1078w"} sizes="(min-width: 1024px) 440px, 90vw" width="1078" height="719" loading="lazy" decoding="async" alt="Батьки й діти тримають руки докупи у спільній вправі" />
         <p class="parents__act">Вартість — телефоном: <a class="ulink" href={TEL}>067 370 83 36</a></p>
         <p class="more more--dark"><FutureLink note={note}>Вартість і документи</FutureLink></p>
       </div>
